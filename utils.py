@@ -30,7 +30,7 @@ def scrape_images(url, save_dir):
 
     # download each image
     for img_tag in img_tags:
-        src = img_tag.get('src') or img_tag.get('data_src') or ""
+        src = img_tag.get('src') or img_tag.get('data-src') or ""
 
         # skip image if unable to find URL
         if not src:

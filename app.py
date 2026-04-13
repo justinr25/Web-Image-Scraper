@@ -75,38 +75,38 @@ def home():
             flash(f"Downloaded {len(downloaded)} images!", "success")
             return redirect(url_for("results", search_id=search.id))
         except:
-            flash("Could not rescrape that URL.", "error")
+            flash("Could not scrape that URL.", "error")
             return render_template("home.html")
     
     return render_template('home.html')
 
-@app.route("/results/<int:search_id>")
+@app.route('/results/<int:search_id>')
 def results(search_id):
     # if the ID doesn't exist, show a 404 page
     search = db.get_or_404(Search, search_id)
-    return render_template("results.html", search=search)
+    return render_template('results.html', search=search)
 
-@app.route("/history")
+@app.route('/history')
 def history():
     # get all searches, newest first
     searches = Search.query.order_by(Search.searched_at.desc()).all()
-    return render_template("history.html", searches=searches)
+    return render_template('history.html', searches=searches)
 
-@app.route("/delete/<int:search_id>", methods=["POST"])
+@app.route('/delete/<int:search_id>', methods=['POST'])
 def delete(search_id):
     search = db.get_or_404(Search, search_id)
     db.session.delete(search)
     db.session.commit()
-    flash("Search deleted.", "success")
-    return redirect(url_for("history"))
+    flash('Search deleted.', 'success')
+    return redirect(url_for('history'))
 
-@app.route("/clear-history", methods=["POST"])
+@app.route('/clear-history', methods=['POST'])
 def clear_history():
     Search.query.delete()
     db.session.commit()
-    flash("All history cleared.", "success")
-    return redirect(url_for("history"))
+    flash('All history cleared.', 'success')
+    return redirect(url_for('history'))
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     app.run(debug=True)
 
