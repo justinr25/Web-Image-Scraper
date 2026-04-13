@@ -92,6 +92,21 @@ def history():
     searches = Search.query.order_by(Search.searched_at.desc()).all()
     return render_template("history.html", searches=searches)
 
+@app.route("/delete/<int:search_id>", methods=["POST"])
+def delete(search_id):
+    search = db.get_or_404(Search, search_id)
+    db.session.delete(search)
+    db.session.commit()
+    flash("Search deleted.", "success")
+    return redirect(url_for("history"))
+
+@app.route("/clear-history", methods=["POST"])
+def clear_history():
+    Search.query.delete()
+    db.session.commit()
+    flash("All history cleared.", "success")
+    return redirect(url_for("history"))
+
 if __name__ == "__main__":
     app.run(debug=True)
 
