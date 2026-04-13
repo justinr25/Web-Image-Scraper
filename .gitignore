@@ -1,0 +1,5 @@
+static/images/
+!static/images/.gitkeep
+*.db
+__pycache__/
+test_images/
