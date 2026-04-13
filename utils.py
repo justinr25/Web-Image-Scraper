@@ -30,7 +30,15 @@ def scrape_images(url, save_dir):
 
     # download each image
     for img_tag in img_tags:
-        src = img_tag.get('src') or img_tag.get('data-src') or ""
+        # check standard src and lazy-loaded data-src
+        src = img_tag.get('src') or img_tag.get('data-src')
+        
+        # if those fail, try extracting the first URL from a srcset
+        if not src and img_tag.get('srcset'):
+            # srcset format: "img1.png 1x, img2.png 2x" -> split by comma, take first chunk, strip spaces, split by space, take url
+            src = img_tag.get('srcset').split(',')[0].strip().split(' ')[0]
+            
+        src = src or ""
 
         # skip image if unable to find URL
         if not src:
@@ -84,3 +92,9 @@ if __name__ == '__main__':
     print(f'Found {len(images)} images.')
     for img in images:
         print(f'  - {img['filename']}: {img['original_url']}')
+
+
+# future improvements:
+# - dynamic extension handling
+# - scraping single page applications (loads images after page loads)
+# - asynchronous downloads
