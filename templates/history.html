@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Past Searches</h2>
+  <div class="list-group">
+    {% for search in searches %}
+      <a href="{{ url_for('results', search_id=search.id) }}" class="list-group-item list-group-item-action">
+        <strong>{{ search.url }}</strong> <br>
+        <small class="text-muted">{{ search.searched_at.strftime('%b %d, %Y') }} - {{ search.images | length }} images</small>
+      </a>
+    {% else %}
+      <p>No searches yet!</p>
+    {% endfor %}
+  </div>
+{% endblock %}
