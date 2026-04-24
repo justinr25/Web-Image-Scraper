@@ -27,7 +27,7 @@ class Search(db.Model):
     # store timestamp of when search was created
     searched_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
-    # link to Image table
+    # link to Image table (optional)
     # 'backref': any Image can do 'image.search' to see which search it belongs to
     # cascade='all, delete': if a search is deleted, all its images are deleted too
     images = db.relationship('Image', backref='search', cascade='all, delete')
@@ -39,7 +39,7 @@ class Image(db.Model):
     original_url = db.Column(db.String(2000))
     alt_text = db.Column(db.String(500), default='')
 
-    # link Image to Search table
+    # link Image to Search table (required)
     search_id = db.Column(db.Integer, db.ForeignKey('search.id'), nullable=False)
     
 @app.route('/', methods=['GET', 'POST'])
@@ -109,4 +109,3 @@ def clear_history():
 
 if __name__ == '__main__':
     app.run(debug=True)
-

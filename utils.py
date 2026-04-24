@@ -27,7 +27,6 @@ def scrape_images(url, save_dir):
     os.makedirs(save_dir, exist_ok=True)
     downloaded_images = []
 
-
     # download each image
     for img_tag in img_tags:
         # check standard src and lazy-loaded data-src
